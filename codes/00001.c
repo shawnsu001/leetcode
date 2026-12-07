@@ -16,5 +16,6 @@ int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
             }
         }
     }
-    return nums;
+    int *p = (int *)malloc(2 * sizeof(int));
+    return p;
 }
