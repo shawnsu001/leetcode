@@ -1,15 +1,21 @@
 int minimumSumSubarray(int* nums, int numsSize, int l, int r){
-    int sum = 0;
-    int cnt = abs(l - r);
-    for(int i = 0; i < numsSize; i++){
-        for(int j = i + 1; j < numsSize; j++){
-            for(int k = i; k < j; k++){
-                sum += nums[k];
-            }
-            
+    int ans = 100000;
 
+    for(int i = 0; i < numsSize; i++){
+        int sum = 0;
+        for(int j = i; j < numsSize && j < i + r; j++){
+            sum += nums[j];
+            int len = j - i + 1;
+
+            if(len >= l && len <= r && sum > 0){
+                if(sum < ans){
+                    ans = sum;
+                }
+            }
         }
     }
+    return ans == 100000 ? -1 : ans;
+    
     
     
 }
